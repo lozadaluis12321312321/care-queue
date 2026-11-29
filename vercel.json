@@ -1,0 +1,34 @@
+{
+  "functions": {
+    "api/*.php": {
+      "runtime": "vercel-php@0.7.3"
+    },
+    "*.php": {
+      "runtime": "vercel-php@0.7.3"
+    },
+    "patient/*.php": {
+      "runtime": "vercel-php@0.7.3"
+    },
+    "staff/*.php": {
+      "runtime": "vercel-php@0.7.3"
+    }
+  },
+  "routes": [
+    {
+      "src": "/assets/(.*)",
+      "dest": "/assets/$1"
+    },
+    {
+      "src": "/patient/(.*)",
+      "dest": "/patient/$1"
+    },
+    {
+      "src": "/staff/(.*)",
+      "dest": "/staff/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/$1"
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CareQueue — Lo-Fi Prototype (Wireframes)</title>
+<style>
+  body { font-family: "Comic Sans MS", "Segoe Print", cursive, sans-serif; background: #f4f4f4; color: #222; margin: 0; padding: 2rem; }
+  h1 { text-align: center; margin-bottom: .25rem; } .sub { text-align: center; color: #666; margin-bottom: 2rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center; margin-bottom: 2.5rem; }
+  .frame { background: #fff; border: 2px solid #333; border-radius: 6px; padding: 1rem; box-shadow: 4px 4px 0 #bbb; }
+  .phone { width: 300px; min-height: 540px; border-radius: 28px; border-width: 3px; }
+  .desktop { width: 720px; min-height: 420px; }
+  .frame h3 { margin: 0 0 .75rem; font-size: 1rem; text-align: center; border-bottom: 2px dashed #999; padding-bottom: .4rem; }
+  .box { border: 2px solid #333; border-radius: 4px; padding: .5rem; margin: .5rem 0; background: #fafafa; }
+  .btn { border: 2px solid #333; border-radius: 6px; padding: .4rem; text-align: center; margin: .5rem 0; background: #e8e8e8; font-weight: bold; }
+  .btn.dark { background: #333; color: #fff; }
+  .big { font-size: 2.6rem; text-align: center; font-weight: bold; letter-spacing: .05em; }
+  .label { font-size: .75rem; color: #666; text-transform: uppercase; }
+  .input { border: 2px solid #333; border-radius: 4px; padding: .4rem; margin: .4rem 0; color: #999; background: #fff; }
+  .nav { display: flex; justify-content: space-between; border-bottom: 2px solid #333; padding-bottom: .4rem; margin-bottom: .5rem; font-size: .8rem; }
+  .nav span { padding: 0 .3rem; }
+  .cols { display: flex; gap: .75rem; } .cols > div { flex: 1; }
+  table { width: 100%; border-collapse: collapse; font-size: .8rem; } td, th { border: 1px solid #333; padding: .3rem; text-align: left; }
+  .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: .3rem; } .slots div { border: 2px solid #333; text-align: center; padding: .3rem; font-size: .8rem; }
+  .slots .sel { background: #333; color: #fff; }
+  .x { color: #999; text-align: center; font-size: .8rem; }
+  .caption { max-width: 900px; margin: 0 auto 1rem; font-size: .9rem; color: #444; }
+  .arrow-flow { text-align: center; font-size: 1.1rem; margin-bottom: 2rem; }
+  .arrow-flow span { border: 2px solid #333; padding: .3rem .7rem; border-radius: 20px; background: #fff; margin: 0 .2rem; display: inline-block; }
+</style>
+</head>
+<body>
+<h1>CareQueue — Lo-Fi Prototype</h1>
+<p class="sub">Low-fidelity wireframes · Patient (mobile) and Clinic Staff (desktop) · The Hatch 2026</p>
+
+<div class="arrow-flow">
+  <span>Patient</span> → <span>Book / Join Queue</span> → <span>Receive Queue No.</span> → <span>Monitor Status</span> → <span>Arrive at Clinic</span> → <span>Consultation</span>
+</div>
+
+<p class="caption"><b>Patient flow (mobile).</b> The patient registers, books a slot or joins today's queue, receives a queue number, and watches their position live.</p>
+<div class="row">
+  <div class="frame phone">
+    <h3>P1 · Login / Register</h3>
+    <div class="big" style="font-size:1.6rem">[CQ] CareQueue</div>
+    <div class="x">Skip the line. Book, queue, track.</div>
+    <div class="input">Email</div>
+    <div class="input">Password</div>
+    <div class="btn dark">Login</div>
+    <div class="x">— or —</div>
+    <div class="btn">Create Patient Account</div>
+    <div class="x" style="margin-top:2rem">[ View Public Queue Board ]</div>
+  </div>
+
+  <div class="frame phone">
+    <h3>P2 · Patient Dashboard</h3>
+    <div class="nav"><span>≡</span><span>Hello, Juan</span><span>🔔3</span></div>
+    <div class="cols">
+      <div class="box"><div class="label">Now Serving</div><div class="big" style="font-size:1.6rem">A012</div></div>
+      <div class="box"><div class="label">My Number</div><div class="big" style="font-size:1.6rem">A015</div></div>
+    </div>
+    <div class="box"><div class="label">People ahead</div><b>3</b> · est. ~45 min</div>
+    <div class="btn dark">+ Book Appointment</div>
+    <div class="btn">Join Today's Queue</div>
+    <div class="box"><div class="label">Upcoming</div>Nov 02 · 09:00 · General Consult<br><small>Pending</small></div>
+    <div class="box"><div class="label">Reminder</div><small>Your appointment is tomorrow at 9:00 AM</small></div>
+  </div>
+
+  <div class="frame phone">
+    <h3>P3 · Book Appointment</h3>
+    <div class="label">Service</div><div class="input">General Consultation ▾</div>
+    <div class="label">Doctor (optional)</div><div class="input">Any available ▾</div>
+    <div class="label">Date</div><div class="input">Nov 02, 2026 📅</div>
+    <div class="label">Available slots</div>
+    <div class="slots"><div>8:00</div><div>8:15</div><div class="sel">8:30</div><div>8:45</div><div style="color:#bbb;border-color:#bbb">9:00</div><div>9:15</div></div>
+    <div class="label" style="margin-top:.5rem">Notes</div><div class="input">Reason for visit…</div>
+    <div class="btn dark">Confirm Appointment</div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="frame phone">
+    <h3>P4 · Join Queue / Ticket</h3>
+    <div class="label">Service</div><div class="input">Pediatrics ▾</div>
+    <div class="btn dark">Get My Queue Number</div>
+    <div class="box" style="border-style:dashed;text-align:center;padding:1rem">
+      <div class="label">Your queue number</div>
+      <div class="big">B007</div>
+      <div><small>Pediatrics · Waiting</small></div>
+    </div>
+    <div class="x">Now serving B004 · 3 ahead of you</div>
+    <div class="btn">Monitor my status →</div>
+  </div>
+
+  <div class="frame phone">
+    <h3>P5 · My Queue Status (live)</h3>
+    <div class="box" style="background:#333;color:#fff;text-align:center;padding:1rem">
+      <div class="label" style="color:#ccc">Your number</div>
+      <div class="big">B007</div>
+      <div><small>Waiting</small></div>
+    </div>
+    <div class="cols">
+      <div class="box"><div class="label">Now serving</div><b>B004</b></div>
+      <div class="box"><div class="label">Ahead</div><b>3</b></div>
+    </div>
+    <div class="box"><div class="label">Est. wait</div><b>~45 min</b></div>
+    <div class="label">Waiting list</div>
+    <table><tr><td>1</td><td>B005</td></tr><tr><td>2</td><td>A013</td></tr><tr><td>3</td><td>B006</td></tr><tr style="background:#ddd"><td>4</td><td><b>B007 (You)</b></td></tr></table>
+    <div class="x">auto-refresh · [ Leave queue ]</div>
+  </div>
+
+  <div class="frame phone">
+    <h3>P6 · History & Reminders</h3>
+    <table>
+      <tr><th>Date</th><th>Service</th><th>Status</th></tr>
+      <tr><td>Nov 02</td><td>Gen. Consult</td><td>Pending</td></tr>
+      <tr><td>Oct 20</td><td>Lab Test</td><td>Done</td></tr>
+      <tr><td>Oct 05</td><td>Dental</td><td>Cancelled</td></tr>
+    </table>
+    <div class="cols"><div class="btn">Reschedule</div><div class="btn">Cancel</div></div>
+    <div class="label" style="margin-top:.75rem">Notifications</div>
+    <div class="box"><small><b>Reminder</b> · Appointment tomorrow 9:00 AM</small></div>
+    <div class="box"><small><b>Queue</b> · Your number is B007</small></div>
+    <div class="box"><small><b>It's your turn!</b> · Proceed to room</small></div>
+  </div>
+</div>
+
+<p class="caption"><b>Clinic staff flow (desktop).</b> Staff see the day at a glance, call the next patient with one click, register walk-ins, and generate reports.</p>
+<div class="row">
+  <div class="frame desktop">
+    <h3>S1 · Staff Dashboard</h3>
+    <div class="nav"><span>[CQ] CareQueue</span><span>Dashboard · Queue · Appointments · Walk-in · Schedules · Patients · Reports · Board</span><span>Ana (staff) ▾</span></div>
+    <div class="cols">
+      <div class="box"><div class="label">Now serving</div><div class="big" style="font-size:1.6rem">A012</div></div>
+      <div class="box"><div class="label">Waiting</div><div class="big" style="font-size:1.6rem">7</div></div>
+      <div class="box"><div class="label">Served today</div><div class="big" style="font-size:1.6rem">18</div></div>
+      <div class="box"><div class="label">Appointments</div><div class="big" style="font-size:1.6rem">24</div></div>
+    </div>
+    <div class="cols">
+      <div class="btn dark" style="flex:2">▶ CALL NEXT PATIENT</div>
+      <div class="btn">+ Walk-in</div>
+    </div>
+    <div class="cols">
+      <div><div class="label">Today's queue</div><table><tr><th>#</th><th>Queue</th><th>Patient</th><th>Service</th></tr><tr><td>1</td><td>A013</td><td>J. Dela Cruz</td><td>General</td></tr><tr><td>2</td><td>B005</td><td>M. Lopez</td><td>Pedia</td></tr><tr><td>3</td><td>A014</td><td>Walk-in</td><td>General</td></tr></table></div>
+      <div><div class="label">Today's appointments</div><table><tr><th>Time</th><th>Patient</th><th>Status</th></tr><tr><td>9:00</td><td>J. Dela Cruz</td><td>Confirmed</td></tr><tr><td>9:30</td><td>M. Lopez</td><td>Confirmed</td></tr><tr><td>10:00</td><td>J. Garcia</td><td>Pending</td></tr></table></div>
+    </div>
+  </div>
+
+  <div class="frame desktop">
+    <h3>S2 · Queue Management</h3>
+    <div class="nav"><span>Queue Management · Tue, Oct 28</span><span>[Any service ▾] <b>[ CALL NEXT PATIENT ]</b> [+ Walk-in] [Open Board]</span></div>
+    <div class="cols">
+      <div class="box" style="background:#333;color:#fff;text-align:center;flex:1">
+        <div class="label" style="color:#ccc">Now serving</div><div class="big">A012</div><div>Juan Dela Cruz · General Consultation</div>
+        <div class="cols"><div class="btn">✓ Done</div><div class="btn">Skip</div><div class="btn">Return</div></div>
+      </div>
+      <div class="box" style="flex:1"><div class="label">Not yet checked in</div><table><tr><td>10:00</td><td>J. Garcia</td><td>[Check in]</td></tr><tr><td>10:30</td><td>A. Tan</td><td>[Check in]</td></tr></table></div>
+    </div>
+    <div class="label">Waiting (7)</div>
+    <table><tr><th>#</th><th>Queue</th><th>Patient</th><th>Service</th><th>Source</th><th>Joined</th><th>Actions</th></tr>
+      <tr><td>1</td><td>A013</td><td>J. Dela Cruz</td><td>General</td><td>appt</td><td>8:45</td><td>[Call] [Skip] [Remove]</td></tr>
+      <tr><td>2</td><td>B005</td><td>M. Lopez</td><td>Pedia</td><td>online</td><td>8:50</td><td>[Call] [Skip] [Remove]</td></tr>
+      <tr><td>3</td><td>A014</td><td>P. Penduko</td><td>General</td><td>walk-in</td><td>9:02</td><td>[Call] [Skip] [Remove]</td></tr></table>
+  </div>
+</div>
+
+<div class="row">
+  <div class="frame desktop" style="width:440px;min-height:300px">
+    <h3>S3 · Walk-in Registration</h3>
+    <div class="cols">
+      <div><div class="input">Patient name</div><div class="input">Mobile number</div><div class="input">Service ▾</div><div class="btn dark">Issue Queue Number</div></div>
+      <div class="box" style="border-style:dashed;text-align:center"><div class="label">Ticket</div><div class="big">A015</div><small>Pedro Penduko<br>General Consultation<br>3 ahead · ~45 min</small><div class="btn">🖨 Print</div></div>
+    </div>
+  </div>
+  <div class="frame desktop" style="width:440px;min-height:300px">
+    <h3>S4 · Public Queue Board (TV)</h3>
+    <div class="box" style="background:#333;color:#fff;text-align:center;padding:1.2rem"><div class="label" style="color:#ccc">Now serving</div><div class="big" style="font-size:3.5rem">A012</div><small>Please proceed to the consultation room</small></div>
+    <div class="cols">
+      <div class="box" style="text-align:center"><div class="label">Waiting</div><b>7</b></div>
+      <div class="box" style="text-align:center"><div class="label">Served</div><b>18</b></div>
+      <div class="box" style="text-align:center"><div class="label">Up next</div><b>A013</b></div>
+    </div>
+    <div class="x">A013 · B005 · A014 · B006 · A015 …</div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="frame desktop" style="width:440px;min-height:300px">
+    <h3>S5 · Appointments & Schedules</h3>
+    <div class="nav"><span>[Date 📅] [Status ▾] [Filter]</span><span>[Today] [All]</span></div>
+    <table><tr><th>Time</th><th>Patient</th><th>Doctor</th><th>Status</th><th>Actions</th></tr>
+      <tr><td>9:00</td><td>J. Dela Cruz</td><td>Dr. Santos ▾</td><td>Confirmed</td><td>[Complete][No show][Cancel]</td></tr>
+      <tr><td>10:00</td><td>J. Garcia</td><td>— ▾</td><td>Pending</td><td>[Confirm]…</td></tr></table>
+    <div class="label" style="margin-top:.75rem">Doctor schedule — Dr. Santos</div>
+    <table><tr><th>Day</th><th>On</th><th>Start</th><th>End</th></tr><tr><td>Mon</td><td>☑</td><td>08:00</td><td>17:00</td></tr><tr><td>Sun</td><td>☐</td><td>—</td><td>—</td></tr></table>
+    <div class="btn">Save schedule</div>
+  </div>
+  <div class="frame desktop" style="width:440px;min-height:300px">
+    <h3>S6 · Reports</h3>
+    <div class="nav"><span>[Daily ▾] [Oct 2026]</span><span>[Generate] [🖨 Print/PDF]</span></div>
+    <div class="cols">
+      <div class="box"><div class="label">Appointments</div><b>312</b></div>
+      <div class="box"><div class="label">Completed</div><b>268</b></div>
+      <div class="box"><div class="label">Avg wait</div><b>22 min</b></div>
+      <div class="box"><div class="label">Walk-ins</div><b>95</b></div>
+    </div>
+    <div class="label">Appointments per day</div>
+    <div style="display:flex;align-items:flex-end;gap:3px;height:70px;border-bottom:2px solid #333">
+      <div style="flex:1;background:#555;height:40%"></div><div style="flex:1;background:#555;height:70%"></div><div style="flex:1;background:#555;height:55%"></div><div style="flex:1;background:#555;height:90%"></div><div style="flex:1;background:#555;height:60%"></div><div style="flex:1;background:#555;height:30%"></div><div style="flex:1;background:#555;height:80%"></div>
+    </div>
+    <table style="margin-top:.5rem"><tr><th>Service</th><th>Appts</th></tr><tr><td>General</td><td>140</td></tr><tr><td>Pediatrics</td><td>88</td></tr></table>
+  </div>
+</div>
+
+<p class="caption" style="text-align:center;color:#888">Lo-Fi Prototype · CareQueue · Aquiler · Dela Cruz · Dela Peña · Minay · Lozada</p>
+</body>
+</html>
