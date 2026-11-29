@@ -1,8 +1,5 @@
 {
   "functions": {
-    "api/*.php": {
-      "runtime": "vercel-php@0.7.3"
-    },
     "*.php": {
       "runtime": "vercel-php@0.7.3"
     },
@@ -10,6 +7,9 @@
       "runtime": "vercel-php@0.7.3"
     },
     "staff/*.php": {
+      "runtime": "vercel-php@0.7.3"
+    },
+    "includes/*.php": {
       "runtime": "vercel-php@0.7.3"
     }
   },
@@ -19,12 +19,16 @@
       "dest": "/assets/$1"
     },
     {
-      "src": "/patient/(.*)",
-      "dest": "/patient/$1"
+      "src": "/patient/(.*\\.php)(.*)",
+      "dest": "/patient/$1$2"
     },
     {
-      "src": "/staff/(.*)",
-      "dest": "/staff/$1"
+      "src": "/staff/(.*\\.php)(.*)",
+      "dest": "/staff/$1$2"
+    },
+    {
+      "src": "/(.*\\.php)(.*)",
+      "dest": "/$1$2"
     },
     {
       "src": "/(.*)",
